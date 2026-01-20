@@ -6,13 +6,13 @@ export const environment = {
   production: false,
   msalConfig: {
     auth: {
-      clientId: 'ENTER_CLIENT_ID',
-      authority: 'ENTER_AUTHORITY',
+      clientId: '68a49075-df07-4691-9394-d7d9c39594be',
+      authority: 'https://login.microsoftonline.com/ca4eda12-2ed4-4954-b0f2-84f45fa724f4',
     },
   },
   apiConfig: {
-    scopes: ['ENTER_SCOPE'],
-    uri: 'ENTER_URI',
+    scopes: ['api://68a49075-df07-4691-9394-d7d9c39594be/access_as_user'],
+    uri: 'http://localhost:8080/mensaje',
   },
 };
 

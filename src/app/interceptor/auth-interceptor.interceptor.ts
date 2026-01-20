@@ -26,13 +26,17 @@ export class AuthInterceptorInterceptor implements HttpInterceptor {
 // Exporta como interceptor funcional para standalone
 export const authInterceptorProvider: HttpInterceptorFn = (req, next) => {
   const token = localStorage.getItem('jwt');
-  console.log('Token enviado en el header Authorization:', token);
-  if (!token) {
-    return next(req);
+
+  const backendUrl = 'http://localhost:8080';
+
+  if (token && req.url.startsWith(backendUrl)) {
+    console.log('Enviando token al backend:', req.url);
+    const req1 = req.clone({
+      headers: req.headers.set('Authorization', `Bearer ${token}`),
+    });
+    return next(req1);
   }
-  const req1 = req.clone({
-    headers: req.headers.set('Authorization', `Bearer ${token}`),
-  });
-  return next(req1);
+
+  return next(req);
 };
 
